@@ -2,7 +2,8 @@
 
 const storageKey= "feedback-form-state";
 
-const formState = {
+
+const formData = {
     email: '',
     message: '',
 };
@@ -12,30 +13,31 @@ const form = document.querySelector('.feedback-form');
 const savedData = localStorage.getItem(storageKey);
 
 if (savedData) {
-  const parsedData = JSON.parse(savedData);
-  formState.email = parsedData.email || '';
-  formState.message = parsedData.message || '';
-
-  form.elements.email.value = formState.email;
-  form.elements.message.value = formState.message;
+    const parsedData = JSON.parse(savedData);
+    formData.email = parsedData.email || '';
+    formData.message = parsedData.message || '';
+    form.elements.email.value = formData.email;
+    form.elements.message.value = formData.message;
 }
 
-form.addEventListener('input', (event) => {
+form.addEventListener('input', event => {
     const name = event.target.name;
     const value = event.target.value;
-    formState[name] = value.trim();
-    localStorage.setItem(storageKey, JSON.stringify(formState));
+    formData[name] = value.trim();
+    localStorage.setItem(storageKey, JSON.stringify(formData));
+});
 
-})
-
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!formState.email || !formState.message) {
-        return alert('Заповніть будь ласка поле!')
-    }
-    console.log(formState);
+    if (!formData.email || !formData.message) {
+    return alert('Заповніть будь ласка поле!')
+}
+
+    console.log(formData);
     localStorage.removeItem(storageKey);
-    formState.email = '';
-    formState.message = '';
+    formData.email = '';
+    formData.message = '';
     form.reset();
 });
+
+
