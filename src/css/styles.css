@@ -4,7 +4,152 @@
   box-sizing: border-box;
 }
 
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+}
+
+
+
+/* TITLE */
+.title {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #2e2f42;
+}
+
+
+/* BUTTON BACK */
+
+.back-link {
+  display: inline-block;
+  margin: 20px;
+  padding: 8px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #2e2f42;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 250ms ease-out, box-shadow 250ms ease-out, color 250ms ease-out;
+}
+
+.back-link:hover {
+  box-shadow: 2px 4px 12px rgba(249, 159, 2, 0.379);
+  border: 1px solid #4e75ff;
+  color: #4e75ff;
+}
+
+
+/* GALLERY */
+
+.gallery {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 60px auto;
+}
+
+.gallery-item {
+  width: calc((100% - 48px)/3);
+}
+
+.gallery-link {
+  cursor: pointer;
+}
+
+.gallery-image {
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  width: 100%;
+}
+
+
+
+
+/* FORMA */
+
+.feedback-form {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  width: 408px;
+  padding: 24px;
+  margin: 30px 150px;
+}
+
+.feedback-form-label{
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback-form-input {
+  height: 40px;
+  padding: 8px 16px;
+  margin-top: 8px;
+  font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: #2e2f42;
+      border: 1px solid #808080;
+        border-radius: 4px;
+        transition: border 250ms ease-out;
+}
+.feedback-form-input:hover,
+.feedback-form-input:active {
+  border: 1px solid #000;
+}
+.feedback-form-text {
+  height: 80px;
+  padding: 8px 16px;
+  margin-top: 8px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: #2e2f42;
+      border: 1px solid #808080;
+        border-radius: 4px;
+        resize: none;
+        transition: border 250ms ease-out;
+}
+.feedback-form-text:hover,.feedback-form-text:active{
+  border: 1px solid #000;
+}
+
+.feedback-form-btn {
+  font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: #fff;
+    border: none;
+  background: #4e75ff;
+  border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 250ms ease-out;
+}
+
+.feedback-form-btn:hover,
+.feedback-form-btn:active{
+  background: #6c8cff;
 }
